@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Plus, Edit, Trash2, Eye, EyeOff, X } from 'lucide-react';
 import Image from 'next/image';
+import ImageUpload from '@/components/ImageUpload';
 
 interface Slider {
   id?: number;
@@ -378,29 +379,15 @@ export default function SliderManagement() {
                   </>
                 )}
 
-                {/* Görsel URL */}
+                {/* Görsel */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Görsel URL *
-                  </label>
-                  <input
-                    type="url"
+                  <ImageUpload
                     value={formData.image || ''}
-                    onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                    className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
-                    placeholder="https://example.com/image.jpg"
+                    onChange={(url) => setFormData({ ...formData, image: url })}
+                    folder="sliders"
+                    label="Slider Görseli"
                     required
                   />
-                  {formData.image && (
-                    <div className="mt-2 relative w-full h-40 rounded-lg overflow-hidden bg-gray-100">
-                      <Image
-                        src={formData.image}
-                        alt="Preview"
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                  )}
                 </div>
 
                 {/* Link */}

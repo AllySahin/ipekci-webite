@@ -96,7 +96,7 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6">
+        <form key={Object.keys(settings).length} onSubmit={handleSubmit} className="p-6">
           {/* Genel Ayarlar Tab */}
           {activeTab === 'genel' && (
             <div className="space-y-6">
@@ -106,7 +106,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="İpekçi Turizm"
+                  name="site_title_tr"
+                  defaultValue={settings.site_title_tr || "İpekçi Turizm"}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
               </div>
@@ -117,7 +118,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="إبيكجي للسياحة"
+                  name="site_title_ar"
+                  defaultValue={settings.site_title_ar || "إبيكجي للسياحة"}
                   dir="rtl"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
@@ -129,7 +131,8 @@ export default function SettingsPage() {
                 </label>
                 <textarea
                   rows={3}
-                  defaultValue="30 yıllık tecrübemizle güvenilir ve kaliteli umre turizmi hizmeti sunuyoruz"
+                  name="site_description_tr"
+                  defaultValue={settings.site_description_tr || "30 yıllık tecrübemizle güvenilir ve kaliteli umre turizmi hizmeti sunuyoruz"}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold resize-none"
                 />
               </div>
@@ -140,7 +143,8 @@ export default function SettingsPage() {
                 </label>
                 <textarea
                   rows={3}
-                  defaultValue="نقدم خدمات سياحة العمرة الموثوقة والجودة بخبرة 30 عامًا"
+                  name="site_description_ar"
+                  defaultValue={settings.site_description_ar || "نقدم خدمات سياحة العمرة الموثوقة والجودة بخبرة 30 عامًا"}
                   dir="rtl"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold resize-none"
                 />
@@ -152,7 +156,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="/images/logo.png"
+                  name="site_logo"
+                  defaultValue={settings.site_logo || "/images/logo.png"}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
                 <p className="text-xs text-gray-500 mt-1">Logo dosyasının URL'sini girin</p>
@@ -164,7 +169,8 @@ export default function SettingsPage() {
                     Varsayılan Dil
                   </label>
                   <select
-                    defaultValue="tr"
+                    name="default_language"
+                    defaultValue={settings.default_language || "tr"}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                   >
                     <option value="tr">Türkçe</option>
@@ -177,7 +183,8 @@ export default function SettingsPage() {
                     Para Birimi
                   </label>
                   <select
-                    defaultValue="usd"
+                    name="currency"
+                    defaultValue={settings.currency || "usd"}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                   >
                     <option value="usd">USD ($)</option>
@@ -200,7 +207,8 @@ export default function SettingsPage() {
                   </label>
                   <input
                     type="tel"
-                    defaultValue="+90 555 123 45 67"
+                    name="phone"
+                    defaultValue={settings.phone || "+90 555 123 45 67"}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                   />
                 </div>
@@ -212,7 +220,8 @@ export default function SettingsPage() {
                   </label>
                   <input
                     type="tel"
-                    defaultValue="+90 555 123 45 67"
+                    name="whatsapp"
+                    defaultValue={settings.whatsapp || "+90 555 123 45 67"}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                   />
                 </div>
@@ -225,7 +234,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="email"
-                  defaultValue="info@ipekci.com"
+                  name="email"
+                  defaultValue={settings.email || "info@ipekci.com"}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
               </div>
@@ -237,7 +247,8 @@ export default function SettingsPage() {
                 </label>
                 <textarea
                   rows={2}
-                  defaultValue="Fatih, İstanbul, Türkiye"
+                  name="address_tr"
+                  defaultValue={settings.address_tr || "Fatih, İstanbul, Türkiye"}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold resize-none"
                 />
               </div>
@@ -249,7 +260,8 @@ export default function SettingsPage() {
                 </label>
                 <textarea
                   rows={2}
-                  defaultValue="الفاتح، إسطنبول، تركيا"
+                  name="address_ar"
+                  defaultValue={settings.address_ar || "الفاتح، إسطنبول، تركيا"}
                   dir="rtl"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold resize-none"
                 />
@@ -262,7 +274,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="Pazartesi - Cumartesi: 09:00 - 18:00"
+                  name="work_hours_tr"
+                  defaultValue={settings.work_hours_tr || "Pazartesi - Cumartesi: 09:00 - 18:00"}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
               </div>
@@ -274,7 +287,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="الاثنين - السبت: 09:00 - 18:00"
+                  name="work_hours_ar"
+                  defaultValue={settings.work_hours_ar || "الاثنين - السبت: 09:00 - 18:00"}
                   dir="rtl"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
@@ -286,6 +300,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="text"
+                  name="google_maps_url"
+                  defaultValue={settings.google_maps_url || ""}
                   placeholder="https://www.google.com/maps/embed?..."
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
@@ -304,6 +320,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="url"
+                  name="facebook_url"
+                  defaultValue={settings.facebook_url || ""}
                   placeholder="https://facebook.com/ipekci"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
@@ -316,6 +334,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="url"
+                  name="instagram_url"
+                  defaultValue={settings.instagram_url || ""}
                   placeholder="https://instagram.com/ipekci"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
@@ -328,6 +348,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="url"
+                  name="twitter_url"
+                  defaultValue={settings.twitter_url || ""}
                   placeholder="https://twitter.com/ipekci"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
@@ -340,6 +362,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="url"
+                  name="youtube_url"
+                  defaultValue={settings.youtube_url || ""}
                   placeholder="https://youtube.com/@ipekci"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
@@ -351,11 +375,12 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="7-Qf3g-0xEI"
+                  name="youtube_live_id"
+                  defaultValue={settings.youtube_live_id || "7-Qf3g-0xEI"}
                   placeholder="7-Qf3g-0xEI"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
-                <p className="text-xs text-gray-500 mt-1">Ana sayfadaki canlı yayın için video ID</p>
+                <p className="text-xs text-gray-500 mt-1">Ana sayfadaki canlı yayın için video ID (örn: 7-Qf3g-0xEI)</p>
               </div>
             </div>
           )}
@@ -476,7 +501,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="İpekçi Turizm - Umre ve Hac Turları"
+                  name="meta_title_tr"
+                  defaultValue={settings.meta_title_tr || "İpekçi Turizm - Umre ve Hac Turları"}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
                 <p className="text-xs text-gray-500 mt-1">Tarayıcı sekmesinde ve arama sonuçlarında görünür (Max 60 karakter)</p>
@@ -488,7 +514,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="إبيكجي للسياحة - رحلات العمرة والحج"
+                  name="meta_title_ar"
+                  defaultValue={settings.meta_title_ar || "إبيكجي للسياحة - رحلات العمرة والحج"}
                   dir="rtl"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
@@ -500,7 +527,8 @@ export default function SettingsPage() {
                 </label>
                 <textarea
                   rows={3}
-                  defaultValue="30 yıllık tecrübemizle güvenilir ve kaliteli umre turizmi hizmeti. En uygun fiyatlarla umre paketleri."
+                  name="meta_description_tr"
+                  defaultValue={settings.meta_description_tr || "30 yıllık tecrübemizle güvenilir ve kaliteli umre turizmi hizmeti. En uygun fiyatlarla umre paketleri."}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold resize-none"
                 />
                 <p className="text-xs text-gray-500 mt-1">Arama sonuçlarında görünür (Max 160 karakter)</p>
@@ -512,7 +540,8 @@ export default function SettingsPage() {
                 </label>
                 <textarea
                   rows={3}
-                  defaultValue="خدمات سياحة العمرة الموثوقة والجودة بخبرة 30 عامًا. باقات العمرة بأنسب الأسعار."
+                  name="meta_description_ar"
+                  defaultValue={settings.meta_description_ar || "خدمات سياحة العمرة الموثوقة والجودة بخبرة 30 عامًا. باقات العمرة بأنسب الأسعار."}
                   dir="rtl"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold resize-none"
                 />
@@ -524,7 +553,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="umre, umre turu, hac, hac turu, İstanbul umre, ekonomik umre"
+                  name="meta_keywords_tr"
+                  defaultValue={settings.meta_keywords_tr || "umre, umre turu, hac, hac turu, İstanbul umre, ekonomik umre"}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
                 <p className="text-xs text-gray-500 mt-1">Virgülle ayırarak yazın</p>
@@ -536,7 +566,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="text"
-                  defaultValue="عمرة، رحلة عمرة، حج، رحلة حج، عمرة إسطنبول"
+                  name="meta_keywords_ar"
+                  defaultValue={settings.meta_keywords_ar || "عمرة، رحلة عمرة، حج، رحلة حج، عمرة إسطنبول"}
                   dir="rtl"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
@@ -548,6 +579,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="text"
+                  name="google_analytics_id"
+                  defaultValue={settings.google_analytics_id || ""}
                   placeholder="G-XXXXXXXXXX"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
@@ -559,6 +592,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="text"
+                  name="google_tag_manager_id"
+                  defaultValue={settings.google_tag_manager_id || ""}
                   placeholder="GTM-XXXXXXX"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
@@ -570,6 +605,8 @@ export default function SettingsPage() {
                 </label>
                 <input
                   type="text"
+                  name="facebook_pixel_id"
+                  defaultValue={settings.facebook_pixel_id || ""}
                   placeholder="123456789012345"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />

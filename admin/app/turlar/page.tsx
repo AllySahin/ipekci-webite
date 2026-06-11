@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Plus, Edit, Trash2, Eye, EyeOff, Calendar, DollarSign, Save, X } from 'lucide-react';
+import ImageUpload from '@/components/ImageUpload';
 
 interface Tour {
   id: number;
@@ -506,15 +507,11 @@ export default function TourManagement() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Görsel URL *
-                    </label>
-                    <input
-                      type="url"
-                      value={formData.image}
-                      onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent"
-                      placeholder="https://example.com/image.jpg"
+                    <ImageUpload
+                      value={formData.image || ''}
+                      onChange={(url) => setFormData({ ...formData, image: url })}
+                      folder="tours"
+                      label="Tur Görseli"
                       required
                     />
                   </div>

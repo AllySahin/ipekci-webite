@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Plus, Edit2, Trash2, Save, X, ArrowUp, ArrowDown } from 'lucide-react';
+import ImageUpload from '@/components/ImageUpload';
 
 interface TeamMember {
   id?: number;
@@ -232,15 +233,11 @@ export default function EkipPage() {
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-sm font-semibold text-navy mb-2">
-                    Fotoğraf URL
-                  </label>
-                  <input
-                    type="text"
+                  <ImageUpload
                     value={formData.image}
-                    onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent"
-                    placeholder="https://..."
+                    onChange={(url) => setFormData({ ...formData, image: url })}
+                    folder="team"
+                    label="Fotoğraf"
                   />
                 </div>
 

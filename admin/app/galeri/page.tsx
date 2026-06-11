@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Plus, Edit2, Trash2, Save, X, Image as ImageIcon } from 'lucide-react';
 import Image from 'next/image';
+import ImageUpload from '@/components/ImageUpload';
 
 interface GalleryItem {
   id?: number;
@@ -284,15 +285,11 @@ export default function GaleriPage() {
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-sm font-semibold text-navy mb-2">
-                    Görsel URL *
-                  </label>
-                  <input
-                    type="text"
+                  <ImageUpload
                     value={formData.image}
-                    onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent"
-                    placeholder="https://..."
+                    onChange={(url) => setFormData({ ...formData, image: url })}
+                    folder="gallery"
+                    label="Görsel"
                     required
                   />
                 </div>

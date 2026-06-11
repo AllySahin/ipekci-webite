@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Plus, Edit2, Trash2, Save, X, MapPin, Phone, Mail, User } from 'lucide-react';
+import ImageUpload from '@/components/ImageUpload';
 
 interface Representative {
   id?: number;
@@ -219,15 +220,13 @@ export default function TemsilcilerPage() {
                 />
               </div>
 
-              {/* Görsel URL */}
+              {/* Görsel */}
               <div>
-                <label className="block text-sm font-medium mb-2">Görsel URL</label>
-                <input
-                  type="text"
+                <ImageUpload
                   value={formData.image || ''}
-                  onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                  className="w-full p-3 border rounded-lg"
-                  placeholder="Örn: /images/representatives/ahmet.jpg"
+                  onChange={(url) => setFormData({ ...formData, image: url })}
+                  folder="representatives"
+                  label="Temsilci Görseli"
                 />
               </div>
 
