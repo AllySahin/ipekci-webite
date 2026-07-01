@@ -38,7 +38,7 @@ export default function TemsilcilerPage() {
 
   const fetchRepresentatives = async () => {
     try {
-      const res = await fetch('/api/representatives');
+      const res = await fetch('/admin/api/representatives');
       const data = await res.json();
       if (Array.isArray(data)) {
         setRepresentatives(data);
@@ -59,12 +59,12 @@ export default function TemsilcilerPage() {
     console.log('Form gönderiliyor:', formData);
     try {
       const response = editingId 
-        ? await fetch(`/api/representatives/${editingId}`, {
+        ? await fetch(`/admin/api/representatives/${editingId}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(formData),
           })
-        : await fetch('/api/representatives', {
+        : await fetch('/admin/api/representatives', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(formData),
@@ -95,7 +95,7 @@ export default function TemsilcilerPage() {
   const handleDelete = async (id: number) => {
     if (confirm('Bu temsilciyi silmek istediğinizden emin misiniz?')) {
       try {
-        await fetch(`/api/representatives/${id}`, {
+        await fetch(`/admin/api/representatives/${id}`, {
           method: 'DELETE',
         });
         fetchRepresentatives();

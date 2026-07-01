@@ -87,7 +87,7 @@ export default function TourManagement() {
   const fetchTours = async () => {
     try {
       setLoading(true);
-      const response = await fetch('/api/tours');
+      const response = await fetch('/admin/api/tours');
       if (response.ok) {
         const data = await response.json();
         setTours(data);
@@ -104,7 +104,7 @@ export default function TourManagement() {
     if (!confirm('Bu turu silmek istediğinizden emin misiniz?')) return;
 
     try {
-      const response = await fetch(`/api/tours/${id}`, {
+      const response = await fetch(`/admin/api/tours/${id}`, {
         method: 'DELETE',
       });
 
@@ -125,7 +125,7 @@ export default function TourManagement() {
     if (!tour) return;
 
     try {
-      const response = await fetch(`/api/tours/${id}`, {
+      const response = await fetch(`/admin/api/tours/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ isActive: !tour.isActive }),
@@ -147,7 +147,7 @@ export default function TourManagement() {
   const handleSave = async () => {
     try {
       const method = editingTour ? 'PUT' : 'POST';
-      const url = editingTour ? `/api/tours/${editingTour.id}` : '/api/tours';
+      const url = editingTour ? `/admin/api/tours/${editingTour.id}` : '/admin/api/tours';
 
       const response = await fetch(url, {
         method,

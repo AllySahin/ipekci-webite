@@ -44,7 +44,7 @@ export default function GaleriPage() {
 
   const fetchCategories = async () => {
     try {
-      const res = await fetch('/api/gallery/categories');
+      const res = await fetch('/admin/api/gallery/categories');
       const data = await res.json();
       if (Array.isArray(data)) {
         setCategories(data);
@@ -60,7 +60,7 @@ export default function GaleriPage() {
 
   const fetchGallery = async () => {
     try {
-      const res = await fetch('/api/gallery');
+      const res = await fetch('/admin/api/gallery');
       const data = await res.json();
       if (Array.isArray(data)) {
         setGallery(data);
@@ -94,7 +94,7 @@ export default function GaleriPage() {
     
     try {
       if (editingId) {
-        const res = await fetch(`/api/gallery/${editingId}`, {
+        const res = await fetch(`/admin/api/gallery/${editingId}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(formData),
@@ -103,7 +103,7 @@ export default function GaleriPage() {
         if (!res.ok) throw new Error('Güncelleme başarısız');
         alert('Görsel güncellendi!');
       } else {
-        const res = await fetch('/api/gallery', {
+        const res = await fetch('/admin/api/gallery', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(formData),
@@ -136,7 +136,7 @@ export default function GaleriPage() {
     if (!confirm('Bu görseli silmek istediğinizden emin misiniz?')) return;
 
     try {
-      const res = await fetch(`/api/gallery/${id}`, {
+      const res = await fetch(`/admin/api/gallery/${id}`, {
         method: 'DELETE',
       });
 
@@ -382,7 +382,7 @@ export default function GaleriPage() {
                                     .replace(/ö/g, 'o')
                                     .replace(/\s+/g, '-')
                                     .replace(/[^a-z0-9-]/g, '');
-                                  const res = await fetch('/api/gallery/categories', {
+                                  const res = await fetch('/admin/api/gallery/categories', {
                                     method: 'POST',
                                     headers: { 'Content-Type': 'application/json' },
                                     body: JSON.stringify({ label: newCategoryName, value: urlFriendly }),

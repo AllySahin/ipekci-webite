@@ -15,7 +15,7 @@ export default function SettingsPage() {
 
   const fetchSettings = async () => {
     try {
-      const response = await fetch('/api/settings');
+      const response = await fetch('/admin/api/settings');
       if (response.ok) {
         const data = await response.json();
         setSettings(data);
@@ -37,7 +37,7 @@ export default function SettingsPage() {
         data[key] = value;
       });
 
-      const response = await fetch('/api/settings', {
+      const response = await fetch('/admin/api/settings', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),

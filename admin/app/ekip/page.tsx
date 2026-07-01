@@ -38,7 +38,7 @@ export default function EkipPage() {
 
   const fetchTeam = async () => {
     try {
-      const res = await fetch('/api/team');
+      const res = await fetch('/admin/api/team');
       const data = await res.json();
       // API yanıtının array olduğundan emin ol
       if (Array.isArray(data)) {
@@ -61,7 +61,7 @@ export default function EkipPage() {
     try {
       if (editingId) {
         // Güncelle
-        const res = await fetch(`/api/team/${editingId}`, {
+        const res = await fetch(`/admin/api/team/${editingId}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(formData),
@@ -72,7 +72,7 @@ export default function EkipPage() {
         alert('Ekip üyesi güncellendi!');
       } else {
         // Yeni ekle
-        const res = await fetch('/api/team', {
+        const res = await fetch('/admin/api/team', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(formData),
@@ -103,7 +103,7 @@ export default function EkipPage() {
     if (!confirm('Bu ekip üyesini silmek istediğinizden emin misiniz?')) return;
 
     try {
-      const res = await fetch(`/api/team/${id}`, {
+      const res = await fetch(`/admin/api/team/${id}`, {
         method: 'DELETE',
       });
 

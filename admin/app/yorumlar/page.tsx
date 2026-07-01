@@ -26,8 +26,8 @@ export default function YorumlarPage() {
   const fetchComments = async () => {
     try {
       const url = filter === 'all' 
-        ? '/api/comments' 
-        : `/api/comments?status=${filter}`;
+        ? '/admin/api/comments' 
+        : `/admin/api/comments?status=${filter}`;
       
       const res = await fetch(url);
       const data = await res.json();
@@ -44,7 +44,7 @@ export default function YorumlarPage() {
       const comment = comments.find(c => c.id === id);
       if (!comment) return;
 
-      const res = await fetch(`/api/comments/${id}`, {
+      const res = await fetch(`/admin/api/comments/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -66,7 +66,7 @@ export default function YorumlarPage() {
     if (!confirm('Bu yorumu silmek istediğinizden emin misiniz?')) return;
 
     try {
-      const res = await fetch(`/api/comments/${id}`, {
+      const res = await fetch(`/admin/api/comments/${id}`, {
         method: 'DELETE'
       });
 

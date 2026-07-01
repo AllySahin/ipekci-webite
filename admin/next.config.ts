@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Canlıdaki alt klasör yönlendirmesini düzeltmek için eklediğimiz satır:
+  basePath: '/admin',
+
   images: {
     remotePatterns: [
       {

@@ -98,7 +98,7 @@ export default function CustomersPage() {
 
   const fetchCustomers = async () => {
     try {
-      const response = await fetch('/api/customers');
+      const response = await fetch('/admin/api/customers');
       if (response.ok) {
         const data = await response.json();
         setCustomers(data);
@@ -130,8 +130,8 @@ export default function CustomersPage() {
     
     try {
       const url = editingCustomer 
-        ? `/api/customers/${editingCustomer.id}` 
-        : '/api/customers';
+        ? `/admin/api/customers/${editingCustomer.id}` 
+        : '/admin/api/customers';
       
       const method = editingCustomer ? 'PUT' : 'POST';
 
@@ -173,7 +173,7 @@ export default function CustomersPage() {
     if (!confirm('Bu müşteriyi silmek istediğinizden emin misiniz?')) return;
 
     try {
-      const response = await fetch(`/api/customers/${id}`, {
+      const response = await fetch(`/admin/api/customers/${id}`, {
         method: 'DELETE',
       });
 
@@ -287,7 +287,7 @@ export default function CustomersPage() {
           };
 
           try {
-            const response = await fetch('/api/customers', {
+            const response = await fetch('/admin/api/customers', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(customerData),

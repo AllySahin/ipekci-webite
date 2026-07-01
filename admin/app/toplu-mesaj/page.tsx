@@ -49,7 +49,7 @@ export default function BulkMessagePage() {
 
   const fetchCustomers = async () => {
     try {
-      const response = await fetch('/api/customers');
+      const response = await fetch('/admin/api/customers');
       if (response.ok) {
         const data = await response.json();
         setCustomers(data.filter((c: Customer) => c.phone)); // Sadece telefonu olanlar
@@ -61,7 +61,7 @@ export default function BulkMessagePage() {
 
   const fetchMessageHistory = async () => {
     try {
-      const response = await fetch('/api/messages/history');
+      const response = await fetch('/admin/api/messages/history');
       if (response.ok) {
         const data = await response.json();
         setMessageHistory(data);
@@ -118,7 +118,7 @@ export default function BulkMessagePage() {
         .filter(c => selectedCustomers.includes(c.id))
         .map(c => c.phone);
 
-      const response = await fetch('/api/messages/send', {
+      const response = await fetch('/admin/api/messages/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

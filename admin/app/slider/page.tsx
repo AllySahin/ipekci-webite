@@ -45,7 +45,7 @@ export default function SliderManagement() {
   const fetchSliders = async () => {
     try {
       setLoading(true);
-      const response = await fetch('/api/sliders');
+      const response = await fetch('/admin/api/sliders');
       if (response.ok) {
         const data = await response.json();
         setSliders(data);
@@ -62,7 +62,7 @@ export default function SliderManagement() {
     if (!confirm('Bu slider\'ı silmek istediğinizden emin misiniz?')) return;
 
     try {
-      const response = await fetch(`/api/sliders/${id}`, {
+      const response = await fetch(`/admin/api/sliders/${id}`, {
         method: 'DELETE',
       });
 
@@ -83,7 +83,7 @@ export default function SliderManagement() {
     if (!slider) return;
 
     try {
-      const response = await fetch(`/api/sliders/${id}`, {
+      const response = await fetch(`/admin/api/sliders/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ isActive: !slider.isActive }),
