@@ -77,3 +77,37 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Kategori eklenemedi' }, { status: 500 });
   }
 }
+
+// DELETE - Galeri kategorisini sil (sadece gallery_categories tablosundakiler)
+// Aynı zamanda o kategorideki tüm görselleri de siler
+export async function DELETE(req: Request) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const value = searchParams.get('value');
+
+    if (!value) {
+      return NextResponse.json({ error: 'Kategori değeri gerekli' }, { status: 400 });
+    }
+
+    // Önce o kategorideki tüm görselleri sil
+    const { error: galleryError } = await supabase
+      .from('gallery')
+      .delete()
+      .eq('category', value);
+
+    if (galleryError) throw galleryError;
+
+    // Sonra kategori kaydını sil
+    const { error: catError } = await supabase
+      .from('gallery_categories')
+      .delete()
+      .eq('value', value);
+
+    if (catError) throw catError;
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error('Kategori silinirken hata:', error);
+    return NextResponse.json({ error: 'Kategori silinemedi' }, { status: 500 });
+  }
+}

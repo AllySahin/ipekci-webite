@@ -8,17 +8,27 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
-    const { data: customer, error } = await supabase
+    const { data: c, error } = await supabase
       .from('customers')
       .select('*')
       .eq('id', parseInt(id))
       .single();
 
-    if (error || !customer) {
+    if (error || !c) {
       return NextResponse.json({ error: 'Müşteri bulunamadı' }, { status: 404 });
     }
 
-    return NextResponse.json(customer);
+    return NextResponse.json({
+      id: c.id,
+      name: c.name,
+      phone: c.phone,
+      email: c.email,
+      tourName: c.tour_name,
+      notes: c.notes,
+      source: c.source,
+      isActive: c.is_active,
+      createdAt: c.created_at,
+    });
   } catch (error) {
     console.error('Müşteri yüklenirken hata:', error);
     return NextResponse.json({ error: 'Müşteri yüklenemedi' }, { status: 500 });
@@ -48,7 +58,7 @@ export async function PUT(
       }
     }
 
-    const { data: customer, error } = await supabase
+    const { data: c, error } = await supabase
       .from('customers')
       .update({
         name,
@@ -63,7 +73,17 @@ export async function PUT(
 
     if (error) throw error;
 
-    return NextResponse.json(customer);
+    return NextResponse.json({
+      id: c.id,
+      name: c.name,
+      phone: c.phone,
+      email: c.email,
+      tourName: c.tour_name,
+      notes: c.notes,
+      source: c.source,
+      isActive: c.is_active,
+      createdAt: c.created_at,
+    });
   } catch (error) {
     console.error('Müşteri güncellenirken hata:', error);
     return NextResponse.json({ error: 'Müşteri güncellenemedi' }, { status: 500 });

@@ -24,6 +24,7 @@ export default function CustomersPage() {
   const [editingCustomer, setEditingCustomer] = useState<Customer | null>(null);
   const [tourFilter, setTourFilter] = useState<string>('all');
   const [tours, setTours] = useState<string[]>([]);
+  const [availableTours, setAvailableTours] = useState<{ id: number; title_tr: string }[]>([]);
   const [sortColumn, setSortColumn] = useState<keyof Customer | null>(null);
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
   
@@ -83,9 +84,10 @@ export default function CustomersPage() {
       : <ArrowDown className="w-3 h-3 ml-1 text-gold" />;
   };
 
-  // Müşterileri yükle
+  // Müşterileri ve turları yükle
   useEffect(() => {
     fetchCustomers();
+    fetchAvailableTours();
   }, []);
 
   // Turları çıkar
@@ -107,6 +109,18 @@ export default function CustomersPage() {
       console.error('Müşteriler yüklenirken hata:', error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const fetchAvailableTours = async () => {
+    try {
+      const response = await fetch('/admin/api/tours');
+      if (response.ok) {
+        const data = await response.json();
+        setAvailableTours(data);
+      }
+    } catch (error) {
+      console.error('Turlar yüklenirken hata:', error);
     }
   };
 
@@ -672,12 +686,18 @@ export default function CustomersPage() {
 
                 <div>
                   <label className="block text-navy font-semibold mb-2">Tur Adı</label>
-                  <input
-                    type="text"
+                  <select
                     value={formData.tourName}
                     onChange={(e) => setFormData({ ...formData, tourName: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
-                  />
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold bg-white"
+                  >
+                    <option value="">-- Tur Seçiniz --</option>
+                    {availableTours.map((tour) => (
+                      <option key={tour.id} value={tour.title_tr}>
+                        {tour.title_tr}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </div>
 

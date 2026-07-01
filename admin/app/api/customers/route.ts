@@ -11,7 +11,20 @@ export async function GET(request: NextRequest) {
 
     if (error) throw error;
 
-    return NextResponse.json(customers);
+    // snake_case → camelCase dönüşümü
+    const mapped = (customers || []).map((c: any) => ({
+      id: c.id,
+      name: c.name,
+      phone: c.phone,
+      email: c.email,
+      tourName: c.tour_name,
+      notes: c.notes,
+      source: c.source,
+      isActive: c.is_active,
+      createdAt: c.created_at,
+    }));
+
+    return NextResponse.json(mapped);
   } catch (error) {
     console.error('Müşteriler yüklenirken hata:', error);
     return NextResponse.json({ error: 'Müşteriler yüklenemedi' }, { status: 500 });

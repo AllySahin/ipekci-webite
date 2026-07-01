@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
       '85': { ok: false, msg: '❌ Geçersiz tarih formatı' },
     };
 
-    const smsResult = smsCodeMap[smsCode];
+    const smsResult = smsCodeMap[smsTrimmed];
 
     return NextResponse.json({
       success: smsResult?.ok ?? false,
@@ -121,9 +121,9 @@ export async function POST(request: NextRequest) {
         smsAuthAPI: {
           rawResponse: smsAuthRaw || '(boş)',
           httpStatus: smsAuthStatus,
-          smsCode: smsCode || '(boş)',
-          bulkId: smsBulkId || null,
-          codeDescription: smsCodeMap[smsCode]?.msg ?? 'Bilinmiyor',
+          smsCode: smsTrimmed || '(boş)',
+          bulkId: null,
+          codeDescription: smsCodeMap[smsTrimmed]?.msg ?? 'Bilinmiyor',
           error: smsAuthError || null,
         },
       },
