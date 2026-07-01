@@ -186,7 +186,12 @@ export class NetGSMService {
    * SMS yanıtını parse et
    */
   private parseSMSResponse(response: string, totalCount: number): NetGSMResponse {
-    const code = response.trim();
+    const trimmed = response.trim();
+    // NetGSM başarılı yanıt formatı: "00 17829180751838430247633235" (kod + bulk ID)
+    // NetGSM hata yanıtı formatı: sadece "02" gibi tek bir kod
+    const parts = trimmed.split(' ');
+    const code = parts[0]; // İlk kelime = yanıt kodu
+    const bulkId = parts[1] || null; // İkinci kelime = bulk ID (sadece başarılı yanıtta var)
 
     // NetGSM SMS Response Codes
     const responseCodes: { [key: string]: string } = {
@@ -208,7 +213,7 @@ export class NetGSMService {
     return {
       success: isSuccess,
       message: message,
-      data: { code, raw: response },
+      data: { code, bulkId, raw: response },
       details: {
         total: totalCount,
         success: isSuccess ? totalCount : 0,

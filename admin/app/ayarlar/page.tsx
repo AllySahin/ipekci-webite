@@ -1,12 +1,14 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Save, Globe, Mail, Phone, MapPin, Facebook, Instagram, Twitter, Youtube, Clock, MessageSquare } from 'lucide-react';
+import { Save, Globe, Mail, Phone, MapPin, Facebook, Instagram, Twitter, Youtube, Clock, MessageSquare, Wifi, Loader } from 'lucide-react';
 
 export default function SettingsPage() {
   const [saving, setSaving] = useState(false);
   const [activeTab, setActiveTab] = useState('genel');
   const [settings, setSettings] = useState<any>({});
+  const [testing, setTesting] = useState(false);
+  const [testResult, setTestResult] = useState<any>(null);
 
   // Ayarları yükle
   useEffect(() => {
@@ -22,6 +24,28 @@ export default function SettingsPage() {
       }
     } catch (error) {
       console.error('Ayarlar yüklenirken hata:', error);
+    }
+  };
+
+  const handleTestNetGSM = async () => {
+    setTesting(true);
+    setTestResult(null);
+    try {
+      const response = await fetch('/admin/api/settings/test-netgsm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const data = await response.json();
+      setTestResult(data);
+    } catch (err: any) {
+      setTestResult({
+        success: false,
+        step: 'fetch_error',
+        message: 'Test isteği gönderilemedi',
+        detail: err?.message,
+      });
+    } finally {
+      setTesting(false);
     }
   };
 
@@ -458,6 +482,93 @@ export default function SettingsPage() {
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
                 <p className="text-xs text-gray-500 mt-1">WhatsApp Business hesabınıza kayıtlı telefon numarası</p>
+              </div>
+
+              {/* Test Butonu + Sonuç */}
+              <div className="bg-gray-50 border border-gray-200 rounded-xl p-6">
+                <h4 className="font-bold text-navy mb-3 flex items-center gap-2">
+                  <Wifi className="w-5 h-5" />
+                  Bağlantı Testi
+                </h4>
+                <p className="text-sm text-gray-600 mb-4">
+                  Kayıtlı bilgilerinizi kullanarak NetGSM API bağlantısını test edin.
+                  <span className="font-semibold text-orange-600"> Önce ayarları kaydedin, sonra test edin.</span>
+                </p>
+
+                <button
+                  type="button"
+                  onClick={handleTestNetGSM}
+                  disabled={testing}
+                  className="flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold rounded-lg transition-all"
+                >
+                  {testing ? (
+                    <>
+                      <Loader className="w-4 h-4 animate-spin" />
+                      Test ediliyor...
+                    </>
+                  ) : (
+                    <>
+                      <Wifi className="w-4 h-4" />
+                      Bağlantıyı Test Et
+                    </>
+                  )}
+                </button>
+
+                {testResult && (
+                  <div className={`mt-4 p-4 rounded-lg border ${
+                    testResult.success
+                      ? 'bg-green-50 border-green-300 text-green-800'
+                      : 'bg-red-50 border-red-300 text-red-800'
+                  }`}>
+                    <div className="font-bold mb-2 flex items-center gap-2">
+                      {testResult.success ? '✅' : '❌'} {testResult.message}
+                    </div>
+
+                    {testResult.savedValues && (
+                      <div className="mt-3 p-3 bg-white rounded border border-gray-200 text-xs font-mono space-y-1">
+                        <div className="font-sans font-semibold text-gray-700 mb-1">📦 Veritabanındaki Kayıtlı Değerler:</div>
+                        <div>Kullanıcı Adı: <span className="text-blue-700">{testResult.savedValues.username}</span></div>
+                        <div>Şifre: <span className="text-blue-700">{testResult.savedValues.password}</span></div>
+                        <div>SMS Başlığı: <span className="text-blue-700">{testResult.savedValues.header}</span></div>
+                        <div>WhatsApp Tel: <span className="text-blue-700">{testResult.savedValues.whatsapp_phone}</span></div>
+                      </div>
+                    )}
+
+                    {testResult.detail && (
+                      <div className="mt-2 p-2 bg-white rounded border border-gray-200 text-xs font-mono break-all">
+                        <span className="text-gray-500">Hata detayı:</span> {testResult.detail}
+                      </div>
+                    )}
+
+                    {testResult.debug && (
+                      <div className="mt-3 space-y-2">
+                        <div className="p-3 bg-white rounded border border-gray-200 text-xs font-mono space-y-1">
+                          <div className="font-sans font-semibold text-gray-700 mb-1">📡 SMS API Test Sonucu:</div>
+                          <div>Kod: <span className="font-bold text-purple-700">"{testResult.debug.smsAuthAPI.smsCode}"</span></div>
+                          <div>Açıklama: <span className="text-gray-800">{testResult.debug.smsAuthAPI.codeDescription}</span></div>
+                          <div>Ham yanıt: <span className="text-gray-600">"{testResult.debug.smsAuthAPI.rawResponse}"</span></div>
+                          {testResult.debug.smsAuthAPI.error && (
+                            <div className="text-red-600">Hata: {testResult.debug.smsAuthAPI.error}</div>
+                          )}
+                        </div>
+                        <div className="p-3 bg-white rounded border border-gray-200 text-xs font-mono space-y-1">
+                          <div className="font-sans font-semibold text-gray-700 mb-1">💰 Bakiye API Yanıtı:</div>
+                          <div>Ham yanıt: <span className="text-gray-600">"{testResult.debug.balanceAPI.rawResponse}"</span></div>
+                          {testResult.debug.balanceAPI.parsedBalance !== null && (
+                            <div>Bakiye: <span className="text-green-700">{testResult.debug.balanceAPI.parsedBalance} TRY</span></div>
+                          )}
+                          {testResult.debug.balanceAPI.error && (
+                            <div className="text-red-600">Hata: {testResult.debug.balanceAPI.error}</div>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="mt-2 text-xs text-gray-500">
+                      Test adımı: <span className="font-mono">{testResult.step}</span>
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-6">
