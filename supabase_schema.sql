@@ -1,5 +1,5 @@
 -- ============================================
--- İpekçi Turizm - Supabase PostgreSQL Schema
+-- İpekci Turizm - Supabase PostgreSQL Schema
 -- IF NOT EXISTS ile güvenli çalışır (idempotent)
 -- ============================================
 

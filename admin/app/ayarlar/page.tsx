@@ -107,7 +107,7 @@ export default function SettingsPage() {
                 <input
                   type="text"
                   name="site_title_tr"
-                  defaultValue={settings.site_title_tr || "İpekçi Turizm"}
+                  defaultValue={settings.site_title_tr || "İpekci Turizm"}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
               </div>
@@ -502,7 +502,7 @@ export default function SettingsPage() {
                 <input
                   type="text"
                   name="meta_title_tr"
-                  defaultValue={settings.meta_title_tr || "İpekçi Turizm - Umre ve Hac Turları"}
+                  defaultValue={settings.meta_title_tr || "İpekci Turizm - Umre ve Hac Turları"}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
                 <p className="text-xs text-gray-500 mt-1">Tarayıcı sekmesinde ve arama sonuçlarında görünür (Max 60 karakter)</p>

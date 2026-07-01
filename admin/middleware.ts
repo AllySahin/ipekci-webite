@@ -19,8 +19,14 @@ export function middleware(request: NextRequest) {
   const isAuthenticated = sessionCookie?.value === SESSION_TOKEN;
 
   if (!isAuthenticated) {
-    const loginUrl = new URL('/login', request.url);
+    const loginUrl = new URL('/admin/login', request.url);
     return NextResponse.redirect(loginUrl);
+  }
+
+  // Redirect root to /admin/slider since Dashboard is deleted
+  if (pathname === '/') {
+    const redirectUrl = new URL('/admin/slider', request.url);
+    return NextResponse.redirect(redirectUrl);
   }
 
   return NextResponse.next();

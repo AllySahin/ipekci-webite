@@ -1,4 +1,4 @@
-# 📁 İpekçi Turizm Proje Yapısı
+# 📁 İpekci Turizm Proje Yapısı
 
 ## Root Klasör Yapısı
 

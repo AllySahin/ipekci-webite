@@ -6,7 +6,6 @@ import { LayoutDashboard, Image, MapPin, Users, Settings, MessageSquare, UserCir
 import LogoutButton from '@/components/LogoutButton';
 
 const menuItems = [
-  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/slider', label: 'Slider Yönetimi', icon: Image },
   { href: '/turlar', label: 'Tur Yönetimi', icon: MapPin },
   { href: '/musteriler', label: 'Müşteriler', icon: UserCircle },
@@ -32,7 +31,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       <header className="bg-navy text-white fixed top-0 left-0 right-0 h-16 flex items-center justify-between px-6 z-50 shadow-lg">
         <div className="flex items-center gap-3">
           <LayoutDashboard className="w-6 h-6 text-gold" />
-          <h1 className="text-xl font-bold">İpekçi Turizm - Admin Panel</h1>
+          <h1 className="text-xl font-bold">İpekci Turizm - Admin Panel</h1>
         </div>
         <LogoutButton />
       </header>

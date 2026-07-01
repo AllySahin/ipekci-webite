@@ -64,7 +64,7 @@ export default function LoginPage() {
             <Lock className="w-9 h-9 text-white" />
           </div>
           <h1 className="text-3xl font-bold text-white tracking-tight">Admin Panel</h1>
-          <p className="text-white/50 mt-1 text-sm">İpekçi Turizm Yönetim Sistemi</p>
+          <p className="text-white/50 mt-1 text-sm">İpekci Turizm Yönetim Sistemi</p>
         </div>
 
         {/* Card */}
@@ -150,7 +150,7 @@ export default function LoginPage() {
           {/* Divider */}
           <div className="mt-6 pt-6 border-t border-white/10 text-center">
             <p className="text-white/30 text-xs">
-              © {new Date().getFullYear()} İpekçi Turizm — Tüm hakları saklıdır.
+              © {new Date().getFullYear()} İpekci Turizm — Tüm hakları saklıdır.
             </p>
           </div>
         </div>

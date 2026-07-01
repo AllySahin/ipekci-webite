@@ -150,7 +150,7 @@ export default function BulkMessagePage() {
   const templates = [
     {
       name: 'Yeni Tur Duyurusu',
-      message: 'Merhaba! İpekçi Turizm olarak yeni umre turlarımızı sizlerle paylaşmak isteriz. Detaylar için 0555 123 45 67',
+      message: 'Merhaba! İpekci Turizm olarak yeni umre turlarımızı sizlerle paylaşmak isteriz. Detaylar için 0555 123 45 67',
     },
     {
       name: 'Erken Rezervasyon',

@@ -3,7 +3,7 @@ import AdminShell from '@/components/AdminShell';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Admin Panel | İpekçi Turizm',
+  title: 'Admin Panel | İpekci Turizm',
   description: 'Site yönetim paneli',
 };
 

@@ -1,6 +1,6 @@
-# İpekçi Turizm Web Sitesi ve Admin Paneli
+# İpekci Turizm Web Sitesi ve Admin Paneli
 
-Bu proje, İpekçi Turizm için geliştirilmiş modern web sitesi ve admin panelini içermektedir.
+Bu proje, İpekci Turizm için geliştirilmiş modern web sitesi ve admin panelini içermektedir.
 
 ## 📁 Proje Yapısı
 
